@@ -40,8 +40,8 @@ export class ContractDataKeyHelper {
   }
 
   public static fromScVal(val: xdr.ScVal): ContractDataKeyType | null {
-    if (val.switch() === xdr.ScValType.scvSymbol()) {
-      const sym = val.sym().toString();
+    if (val.type === 'scvSymbol') {
+      const sym = val.sym.toString();
       if (sym === 'Admin') return { kind: 'Admin' };
       if (sym === 'AgreementCounter') return { kind: 'AgreementCounter' };
       if (sym === 'FeeConfig') return { kind: 'FeeConfig' };
@@ -49,12 +49,12 @@ export class ContractDataKeyHelper {
       return null;
     }
 
-    if (val.switch() === xdr.ScValType.scvVec()) {
-      const vec = val.vec();
+    if (val.type === 'scvVec') {
+      const vec = val.vec;
       if (!vec || vec.length === 0) return null;
       const tag = vec[0];
-      if (tag.switch() !== xdr.ScValType.scvSymbol()) return null;
-      const sym = tag.sym().toString();
+      if (tag.type !== 'scvSymbol') return null;
+      const sym = tag.sym.toString();
 
       if (sym === 'Agreement' && vec.length >= 2) {
         const id = BigInt(scValToNative(vec[1]));
