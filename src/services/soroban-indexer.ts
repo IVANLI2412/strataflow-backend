@@ -70,8 +70,10 @@ export class SorobanIndexerService {
     }
 
     try {
+      const startLedger =
+        this.lastLedger > 0 ? this.lastLedger : (await this.server.getLatestLedger()).sequence;
       const response = await this.server.getEvents({
-        startLedger: this.lastLedger > 0 ? this.lastLedger : undefined,
+        startLedger,
         filters: [
           {
             type: 'contract',
